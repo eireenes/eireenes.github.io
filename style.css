@@ -1,22 +1,17 @@
-/* =========================================================
-   COLOURS
-   Change these to change the colours of the whole site.
-   ========================================================= */
+/* COLOURS */
 :root {
-  --cream: #f7f2e8;       /* background */
-  --cream-dark: #ebe3d3;  /* lines, borders, golf-ball dots */
-  --navy: #1b2a57;        /* main colour: headings, nav, footer */
-  --blue: #3e64b8;        /* accent blue */
-  --blue-light: #e3eaf7;  /* tag background */
-  --red: #c8322f;         /* accent red */
-  --ink: #1d2238;         /* body text */
-  --muted: #5f6478;       /* grey text */
+  --cream: #f7f2e8;       
+  --cream-dark: #ebe3d3;  
+  --navy: #1b2a57;        
+  --blue: #3e64b8;        
+  --blue-light: #e3eaf7;  
+  --red: #c8322f;         
+  --ink: #1d2238;         
+  --muted: #5f6478;       
   --white: #ffffff;
 }
 
-/* =========================================================
-   BASICS
-   ========================================================= */
+/* BASICS */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
@@ -42,10 +37,8 @@ a  { color: var(--blue); }
 
 section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 
-/* Red star after headings */
 .star { color: var(--red); font-size: .5em; vertical-align: top; margin-left: .2rem; }
 
-/* Small "Hole 01" label above each heading (golf touch) */
 .hole {
   color: var(--red);
   font-weight: 700;
@@ -56,7 +49,6 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 }
 .hole::before { content: "⚑ "; }
 
-/* Golf-ball texture: tiny dots repeated across the background */
 .dimples {
   max-width: none;
   background-image: radial-gradient(var(--cream-dark) 1.6px, transparent 1.8px);
@@ -65,9 +57,7 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
   padding-right: max(1.5rem, calc((100% - 1150px) / 2 + 1.5rem));
 }
 
-/* =========================================================
-   NAVIGATION (dark bar at the top)
-   ========================================================= */
+/* NAVIGATION */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
@@ -95,27 +85,24 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 }
 .nav-btn:hover { background: var(--white); color: var(--red); }
 
-/* =========================================================
-   HOME (full-screen photo with text on the left)
-   ========================================================= */
+/* HOME  */
 .hero {
   position: relative;
   max-width: none;
   min-height: 100vh;
   display: flex; align-items: center;
   padding: 7rem 3rem 4rem 7rem;
-  background: #111830;                 /* shows if a photo is missing */
+  background: #111830;                 
   overflow: hidden;
 }
 
-/* --- Photos that fade in and out --- */
 .slides img {
-  position: absolute; inset: 0;        /* fill the whole hero */
+  position: absolute; inset: 0;        
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: 70% 25%;            /* move this to frame your face */
+  object-position: 70% 25%;            
   opacity: 0;
-  animation: fade 15s infinite;        /* 15s = 3 photos x 5s each */
+  animation: fade 15s infinite;        
 }
 .slides img:nth-child(2) { animation-delay: 5s; }
 .slides img:nth-child(3) { animation-delay: 10s; }
@@ -128,14 +115,12 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
   100% { opacity: 0; }
 }
 
-/* Dark shading from the left so the white text is easy to read */
 .hero::after {
   content: "";
   position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(12, 17, 36, .92) 0%, rgba(12, 17, 36, .6) 45%, rgba(12, 17, 36, .1) 100%);
 }
 
-/* --- Little bars on the left showing which photo is on --- */
 .slide-bars {
   position: absolute; left: 2.5rem; top: 50%; z-index: 2;
   transform: translateY(-50%);
@@ -154,7 +139,6 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
   38%, 100% { background: rgba(255, 255, 255, .3); }
 }
 
-/* --- Text --- */
 .hero-content { position: relative; z-index: 2; max-width: 560px; color: var(--cream); }
 
 .hello { color: var(--red); font-weight: 700; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; }
@@ -162,7 +146,7 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .role { font-weight: 700; font-size: .85rem; letter-spacing: .15em; text-transform: uppercase; color: #9db4ea; }
 .hero-intro { font-size: 1.05rem; color: rgba(247, 242, 232, .85); border-left: 3px solid var(--red); padding-left: 1rem; }
 
-.signature {                            /* handwritten name, like a signature */
+.signature {                            
   font-family: "Allura", cursive;
   font-size: 2.6rem;
   color: var(--cream);
@@ -172,7 +156,6 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
   padding-right: 2rem;
 }
 
-/* Buttons */
 .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
 .btn {
   padding: .85rem 1.6rem;
@@ -185,7 +168,6 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .btn-ghost { border: 2px solid var(--cream); color: var(--cream); }
 .btn-ghost:hover { background: var(--cream); color: var(--navy); }
 
-/* Round icon links */
 .socials { display: flex; gap: .8rem; }
 .socials a {
   width: 44px; height: 44px; border-radius: 50%;
@@ -196,13 +178,28 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 }
 .socials a:hover { background: var(--red); border-color: var(--red); }
 
-/* =========================================================
-   ABOUT ME
-   ========================================================= */
-.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
-.about-text p { font-size: 1.05rem; text-align: justify; }
+.strip {
+  background: var(--navy)
+    repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,.04) 40px 80px);
+  color: var(--red);
+  text-align: center;
+  padding: 1.1rem 1rem;
+  font-size: .7rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.strip span {
+  font-family: "Anton", sans-serif;
+  color: var(--cream);
+  font-size: 1.3rem;
+  letter-spacing: .08em;
+  margin: 0 .8rem;
+}
 
-/* Golf scorecard */
+/* ABOUT ME */
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
+.about-text p { font-size: 1.05rem; }
+
 .scorecard {
   background: var(--white);
   border: 2px solid var(--navy);
@@ -212,7 +209,7 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
   grid-template-columns: 1fr 1fr;
 }
 .scorecard-title {
-  grid-column: 1 / -1;               /* spans both columns */
+  grid-column: 1 / -1;              
   background: var(--navy);
   color: var(--cream);
   font-family: "Anton", sans-serif;
@@ -230,47 +227,38 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 }
 .score span { display: block; font-family: "Anton", sans-serif; font-size: 2rem; color: var(--red); line-height: 1.2; }
 
-/* =========================================================
-   GOLF REPRESENTATIVE (light blue section, solid colour boxes)
-   ========================================================= */
+/* GOLF REPRESENTATIVE*/
 .golf {
   max-width: none;
-  background: var(--blue-light)
-    repeating-linear-gradient(90deg, transparent 0 60px, rgba(255,255,255,.35) 60px 120px);  /* soft fairway stripes */
+  background: var(--navy)
+    repeating-linear-gradient(90deg, transparent 0 60px, rgba(255,255,255,.03) 60px 120px);
+  color: var(--cream);
   padding-left: max(1.5rem, calc((100% - 1150px) / 2 + 1.5rem));
   padding-right: max(1.5rem, calc((100% - 1150px) / 2 + 1.5rem));
 }
+.golf h2 { color: var(--cream); }
 
 .golf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-
-/* Solid colour boxes: navy, red, blue, navy */
 .golf-card {
-  background: var(--navy);
-  color: var(--white);
-  border-radius: 14px;
-  padding: 1.6rem;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-left: 4px solid var(--red);
+  border-radius: 12px;
+  padding: 1.5rem;
 }
-.golf-card:nth-child(2) { background: var(--red); }
-.golf-card:nth-child(3) { background: var(--blue); }
-
-.golf-card h3 { color: var(--white); font-size: 1.25rem; }
-.golf-year { color: var(--cream); opacity: .8; font-weight: 700; font-size: .8rem; letter-spacing: .12em; margin-bottom: .3rem; }
-.golf-card .bullets li { color: rgba(255, 255, 255, .92); }
-.golf-card .bullets li::marker { color: var(--white); }
-
-.golf-sub { margin: 2.5rem 0 1rem; font-size: 1.1rem; }
+.golf-card h3 { color: var(--white); font-size: 1.2rem; }
+.golf-year { color: var(--red); font-weight: 700; font-size: .8rem; letter-spacing: .12em; margin-bottom: .3rem; }
+.golf .bullets li { color: rgba(247, 242, 232, .85); }
+.golf-sub { color: var(--white); margin: 2.5rem 0 1rem; font-size: 1.1rem; }
 
 .golf-wins { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.golf-wins li { background: var(--white); border: 2px solid var(--navy); border-radius: 10px; padding: 1rem; font-size: .9rem; }
+.golf-wins li { background: var(--cream); color: var(--ink); border-radius: 10px; padding: 1rem; font-size: .9rem; }
 .golf-wins span { display: block; font-family: "Anton", sans-serif; color: var(--red); font-size: 1.2rem; letter-spacing: .03em; }
-.golf .tags li { background: var(--white); }
 
-/* =========================================================
-   EDUCATION
-   ========================================================= */
+/* EDUCATION */
 .timeline { border-left: 3px solid var(--navy); padding-left: 2rem; }
 .item { position: relative; margin-bottom: 2.5rem; }
-.item::before {                       /* golf ball on the line */
+.item::before {                       
   content: "";
   position: absolute; left: calc(-2rem - 10px); top: .2rem;
   width: 17px; height: 17px;
@@ -286,7 +274,6 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .bullets li { margin-bottom: .3rem; }
 .bullets li::marker { color: var(--red); }
 
-/* "See more" dropdown */
 .more {
   margin-top: .8rem;
   background: var(--white);
@@ -303,18 +290,37 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .8rem; margin-top: 1rem; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 
-/* =========================================================
-   TECHNICAL SKILLS (uses the .card and .tags styles below)
-   ========================================================= */
-.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }   /* 2 x 2 boxes */
+/* TECHNICAL SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; align-items: start; }
 
-/* Red and navy shadows in a checkerboard, like Projects */
-.skills-grid .card:nth-child(2),
-.skills-grid .card:nth-child(3) { box-shadow: 6px 6px 0 var(--red); }
+.skill-card {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  padding: 1.8rem 1.5rem;
+  box-shadow: 6px 6px 0 var(--navy);
+}
+.skill-card.featured { border-color: var(--red); box-shadow: 6px 6px 0 var(--red); transform: translateY(-10px); }
 
-/* =========================================================
-   PROJECTS
-   ========================================================= */
+.skill-icon { font-size: 1.6rem; margin-bottom: .3rem; color: var(--red); font-weight: 700; }
+.skill-card h3 { font-size: 1.1rem; margin-bottom: 1.2rem; }
+.skill-card.featured h3 { color: var(--red); }
+
+.skill-list { list-style: none; }
+.skill-list li { padding: .6rem 0 .6rem 1.6rem; border-bottom: 1px dashed var(--cream-dark); position: relative; }
+.skill-list li:last-child { border-bottom: none; }
+.skill-list li::before {               /* golf-ball bullet */
+  content: "";
+  position: absolute; left: 0; top: 50%;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1000px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* PROJECTS */
 .card-grid.two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 
 .card {
@@ -322,7 +328,7 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
   border: 2px solid var(--navy);
   border-radius: 12px;
   padding: 1.8rem;
-  box-shadow: 6px 6px 0 var(--navy);   /* solid "sticker" shadow */
+  box-shadow: 6px 6px 0 var(--navy); 
 }
 .card h3 { margin-bottom: 1rem; }
 
@@ -346,14 +352,11 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .project .tags { margin: auto 0 1rem; padding-top: .5rem; }
 .link { font-weight: 700; text-decoration: none; color: var(--red); }
 
-/* Projects: red and navy shadows in a checkerboard */
 #projects .card:nth-child(2),
 #projects .card:nth-child(3) { box-shadow: 6px 6px 0 var(--red); }
 #projects .card:nth-child(2) h3 { font-size: 1.35rem; line-height: 1.2; }   /* long title */
 
-/* =========================================================
-   CONTACT & FOOTER
-   ========================================================= */
+/* CONTACT & FOOTER */
 .contact { text-align: center; }
 .contact-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
 .contact-list a, .contact-list span {
@@ -374,9 +377,7 @@ footer {
 }
 footer p { margin: 0; }
 
-/* =========================================================
-   MOBILE (screens narrower than 850px)
-   ========================================================= */
+/* MOBILE*/
 @media (max-width: 850px) {
   .nav { padding: .7rem 1rem; flex-wrap: wrap; }
   .nav nav { order: 3; width: 100%; display: flex; justify-content: space-between; margin-top: .5rem; }
@@ -391,6 +392,9 @@ footer p { margin: 0; }
   .slides img { object-position: center 20%; }
   .slide-bars { left: auto; right: 1rem; top: 6rem; transform: none; }
 
-  /* Everything in one column */
+  .strip { white-space: normal; line-height: 2; }
+  .strip span { font-size: 1rem; }
+
   .about-grid, .golf-grid, .golf-wins, .skills-grid, .card-grid.two { grid-template-columns: 1fr; }
+  .skill-card.featured { transform: none; }
 }
