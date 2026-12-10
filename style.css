@@ -178,27 +178,9 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 }
 .socials a:hover { background: var(--red); border-color: var(--red); }
 
-.strip {
-  background: var(--navy)
-    repeating-linear-gradient(90deg, transparent 0 40px, rgba(255,255,255,.04) 40px 80px);
-  color: var(--red);
-  text-align: center;
-  padding: 1.1rem 1rem;
-  font-size: .7rem;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.strip span {
-  font-family: "Anton", sans-serif;
-  color: var(--cream);
-  font-size: 1.3rem;
-  letter-spacing: .08em;
-  margin: 0 .8rem;
-}
-
 /* ABOUT ME */
 .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
-.about-text p { font-size: 1.05rem; }
+.about-text p { font-size: 1.05rem; text-align: justify; }
 
 .scorecard {
   background: var(--white);
@@ -227,12 +209,12 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 }
 .score span { display: block; font-family: "Anton", sans-serif; font-size: 2rem; color: var(--red); line-height: 1.2; }
 
-/* GOLF REPRESENTATIVE*/
+/* GOLF REPRESENTATIVE (dark navy with dot texture, white boxes) */
 .golf {
   max-width: none;
-  background: var(--navy)
-    repeating-linear-gradient(90deg, transparent 0 60px, rgba(255,255,255,.03) 60px 120px);
-  color: var(--cream);
+  background-color: var(--navy);
+  background-image: radial-gradient(rgba(255, 255, 255, .08) 1.6px, transparent 1.8px);  /* golf-ball dots */
+  background-size: 16px 16px;
   padding-left: max(1.5rem, calc((100% - 1150px) / 2 + 1.5rem));
   padding-right: max(1.5rem, calc((100% - 1150px) / 2 + 1.5rem));
 }
@@ -240,20 +222,21 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 
 .golf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 .golf-card {
-  background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .15);
-  border-left: 4px solid var(--red);
+  background: var(--white);
+  border-left: 5px solid var(--red);
   border-radius: 12px;
   padding: 1.5rem;
 }
-.golf-card h3 { color: var(--white); font-size: 1.2rem; }
+.golf-card h3 { color: var(--navy); font-size: 1.2rem; }
 .golf-year { color: var(--red); font-weight: 700; font-size: .8rem; letter-spacing: .12em; margin-bottom: .3rem; }
-.golf .bullets li { color: rgba(247, 242, 232, .85); }
+.golf-card .bullets li { color: var(--ink); }
+
 .golf-sub { color: var(--white); margin: 2.5rem 0 1rem; font-size: 1.1rem; }
 
 .golf-wins { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.golf-wins li { background: var(--cream); color: var(--ink); border-radius: 10px; padding: 1rem; font-size: .9rem; }
+.golf-wins li { background: var(--white); color: var(--ink); border-radius: 10px; padding: 1rem; font-size: .9rem; }
 .golf-wins span { display: block; font-family: "Anton", sans-serif; color: var(--red); font-size: 1.2rem; letter-spacing: .03em; }
+.golf .tags li { background: var(--white); }
 
 /* EDUCATION */
 .timeline { border-left: 3px solid var(--navy); padding-left: 2rem; }
@@ -290,35 +273,10 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .8rem; margin-top: 1rem; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 
-/* TECHNICAL SKILLS */
-.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; align-items: start; }
-
-.skill-card {
-  background: var(--white);
-  border: 2px solid var(--navy);
-  border-radius: 12px;
-  padding: 1.8rem 1.5rem;
-  box-shadow: 6px 6px 0 var(--navy);
-}
-.skill-card.featured { border-color: var(--red); box-shadow: 6px 6px 0 var(--red); transform: translateY(-10px); }
-
-.skill-icon { font-size: 1.6rem; margin-bottom: .3rem; color: var(--red); font-weight: 700; }
-.skill-card h3 { font-size: 1.1rem; margin-bottom: 1.2rem; }
-.skill-card.featured h3 { color: var(--red); }
-
-.skill-list { list-style: none; }
-.skill-list li { padding: .6rem 0 .6rem 1.6rem; border-bottom: 1px dashed var(--cream-dark); position: relative; }
-.skill-list li:last-child { border-bottom: none; }
-.skill-list li::before {               /* golf-ball bullet */
-  content: "";
-  position: absolute; left: 0; top: 50%;
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  border: 2px solid var(--red);
-  transform: translateY(-50%);
-}
-
-@media (max-width: 1000px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+/* TECHNICAL SKILLS (uses the .card and .tags styles in Projects) */
+.skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }   /* 2 x 2 boxes */
+.skills-grid .card:nth-child(2),
+.skills-grid .card:nth-child(3) { box-shadow: 6px 6px 0 var(--red); }
 
 /* PROJECTS */
 .card-grid.two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
@@ -350,7 +308,6 @@ section { max-width: 1150px; margin: 0 auto; padding: 5rem 1.5rem; }
 .project p { color: var(--muted); }
 .project-tag { color: var(--red) !important; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .4rem; }
 .project .tags { margin: auto 0 1rem; padding-top: .5rem; }
-.link { font-weight: 700; text-decoration: none; color: var(--red); }
 
 #projects .card:nth-child(2),
 #projects .card:nth-child(3) { box-shadow: 6px 6px 0 var(--red); }
@@ -392,9 +349,5 @@ footer p { margin: 0; }
   .slides img { object-position: center 20%; }
   .slide-bars { left: auto; right: 1rem; top: 6rem; transform: none; }
 
-  .strip { white-space: normal; line-height: 2; }
-  .strip span { font-size: 1rem; }
-
   .about-grid, .golf-grid, .golf-wins, .skills-grid, .card-grid.two { grid-template-columns: 1fr; }
-  .skill-card.featured { transform: none; }
 }
